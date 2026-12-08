@@ -5,6 +5,7 @@ import {DrawerTrayPreview} from './DrawerTrayPreview.js';
 import {defaultModelColor} from '../appearance.js';
 import {LocalProjectsDialog} from './LocalProjectsDialog.js';
 import {WorkspaceHeader,WorkspaceModes,WorkspaceActions} from './WorkspaceHeader.js';
+import {WorkspaceFooter} from './WorkspaceFooter.js';
 import {lazy,Suspense} from 'react';
 const GridfinityWorkspace=lazy(()=>import('./GridfinityWorkspace.js').then(m=>({default:m.GridfinityWorkspace})));
 import {DrawerExportDialog} from './DrawerExportDialog.js';
@@ -116,6 +117,7 @@ export function DrawerWorkspace({onOrganizer,onGridfinity}:{onOrganizer:()=>void
   {projectsOpen&&<LocalProjectsDialog onClose={()=>setProjectsOpen(false)}>{saved.map(item=><button key={item.id} onClick={()=>{setLayout(structuredClone(item));setPast([]);setFuture([]);setSelected('');setProjectsOpen(false);}}>{item.name||t('Мой ящик')}</button>)}</LocalProjectsDialog>}
   {exportAll&&layout&&<DrawerExportDialog layout={layout} onClose={()=>setExportAll(false)}/>}
   {exportTray&&<ExportDialog project={exportTray.project} fileName={exportTray.name+(layout?.plate?.enabled?'-mounted':'')} mounting={plateLayout?.plate?.enabled?{layout:plateLayout,trayId:exportTray.id}:undefined} initial={exportTray.project.printing?'kit':hasAnyShell(exportTray.project)?'all':'organizer'} onClose={()=>setExportId('')} onDone={()=>setExportId('')}/>}
+  <WorkspaceFooter/>
  </div>;
 }
 export function Workspace(){const [mode,setMode]=useState<'organizer'|'drawer'|'gridfinity'>(()=>{try{const saved=localStorage.getItem('replixgrid.workspace');return saved==='drawer'||saved==='gridfinity'?saved:'organizer';}catch{return 'organizer';}});useEffect(()=>{try{localStorage.setItem('replixgrid.workspace',mode);const theme=localStorage.getItem('replixgrid.theme');document.documentElement.dataset.theme=theme==='dark'||theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{/* Storage unavailable. */}},[mode]);return mode==='organizer'?<App onDrawer={()=>setMode('drawer')} onGridfinity={()=>setMode('gridfinity')}/>:mode==='gridfinity'?<Suspense fallback={<p>{t('Подготовка…')}</p>}><GridfinityWorkspace onBack={()=>setMode('organizer')} onDrawer={()=>setMode('drawer')}/></Suspense>:<DrawerWorkspace onOrganizer={()=>setMode('organizer')} onGridfinity={()=>setMode('gridfinity')}/>;}
