@@ -2,6 +2,7 @@ import {GridfinityAssemblyPanel} from './GridfinityAssemblyPanel.js';
 import {GridfinityAssemblyScene} from './GridfinityAssemblyScene.js';
 import {fitDrawerGrid,defaultGridfinityAssembly,parseGridfinityAssembly,selectedGridfinity,updateGridfinityPart,validateGridfinityAssembly,type GridfinityAssembly,type GridfinitySelection} from '../gridfinityAssembly.js';
 import {WorkspaceHeader,WorkspaceModes,WorkspaceActions} from './WorkspaceHeader.js';
+import {WorkspaceFooter} from './WorkspaceFooter.js';
 import {GridfinityProjectsDialog,GridfinityProjectNameDialog} from './GridfinityProjectsDialog.js';
 import {ExportDialog} from './ExportDialog.js';
 import {configuredBedSettings} from '../printerBed.js';
@@ -238,5 +239,6 @@ export function GridfinityWorkspace({onBack,onDrawer}:{onBack:()=>void;onDrawer:
   {naming&&<GridfinityProjectNameDialog bed={configuredBedSettings(printer)} fitted={naming==='drawer'} initialDrawer={naming==='resize'?a.drawer:undefined} variant={naming==='variant'} onCreate={createProject} onClose={()=>setNaming(null)}/>}
 
   {exportOpen&&<ExportDialog initial={overview?'all':part} project={printer} fileName="Gridfinity" source={{description:gridSummary,workerUrl:gridfinityWorkerUrl,request:{assembly:a,selection},targets:[{value:'all',label:'Весь комплект'},{value:'kit',label:'Плита и её лотки'},{value:'plate',label:'Базовая плита'},...(part==='tray'?[{value:'tray' as const,label:'Выбранный лоток'},...(p.label?.mode==='tag'?[{value:'tag' as const,label:'Сменная табличка'}]:[]),...(hasGridfinityLid(p)?[{value:'lid' as const,label:'Крышка'}]:[])]:[])],archive:true}} onClose={()=>setExportOpen(false)} onDone={message=>{setExportOpen(false);setStatus(message);}}/>}
+  <WorkspaceFooter/>
   </div></SettingsWorkspace></FieldHistoryContext.Provider>;
 }
