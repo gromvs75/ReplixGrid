@@ -125,6 +125,10 @@ Choose **Gridfinity** to build a set on the standard 42 mm grid or fit a set to 
 - Split printing currently requires removing shells and inserts. Sections use pins and glue; wall and floor thicknesses increase to at least 5 mm and 3 mm respectively.
 - Check placement of all parts, overhangs, fine features, filament assignments and print settings in the slicer. Export checks do not replace slicing or a fit test.
 
+## Support ReplixGrid
+
+ReplixGrid is free and open source. If it helps you make something, you can [support its development on Ko-fi](https://ko-fi.com/replixcast). Thank you for using ReplixGrid!
+
 ## License
 
 ReplixGrid is available under the [MIT License](LICENSE). Gridfinity references retain both upstream MIT notices in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Third-party components have their own licenses; the Droid font outline notice is retained in [src/fonts/NOTICE](src/fonts/NOTICE).
